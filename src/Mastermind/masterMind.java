@@ -15,26 +15,24 @@ public class masterMind {
 		int zwartePionnen = 0;
 		int wittePionnen = 0;
 
-		boolean gewonnen = false;
-		boolean verloren = false;
 
 		// pins
 		String[] kleuren = { "Rood", "Blauw", "Geel", "Paars", "Oranje", "Groen" };
 
 		// Geheime code
-		String[] secretcode = { kleuren[1], kleuren[0], kleuren[3], kleuren[5] };
+		String[] geheimeCodes = { kleuren[1], kleuren[0], kleuren[3], kleuren[5] };
 
 		System.out.println("MasterMind");
 
 		System.out.println("CodeMaker: " + codeMaker);
 		System.out.println("CodeKraker: " + codeKraker);
 
-		System.out.println("De geheime code bestaat uit" + secretcode.length + " kleuren.");
+		System.out.println("De geheime code bestaat uit" + geheimeCodes.length + " kleuren.");
 
 		//beurt
 
 		for (beurt = 1; beurt <= 10; beurt++) {
-			String[] pogingen = new String[secretcode.length];
+			String[] pogingen = new String[geheimeCodes.length];
 
 			System.out.println();
 			System.out.println("Dit is beurt: " + beurt);
@@ -51,7 +49,7 @@ public class masterMind {
 
 			for (int i = 0; i < pogingen.length; i++) {
 				String message = "Fout";
-				if (pogingen[i].equals(secretcode[i])) {
+				if (pogingen[i].equals(geheimeCodes[i])) {
 
 					message = "Zwart";
 					zwartePionnen++;
@@ -59,8 +57,8 @@ public class masterMind {
 				}
 				// vergelijken secretcode
 				else {
-					for (int j = 0; j < secretcode.length; j++) {
-						if (pogingen[i].equals(secretcode[j])) {
+					for (int j = 0; j < geheimeCodes.length; j++) {
+						if (pogingen[i].equals(geheimeCodes[j])) {
 							message = "Wit";
 							wittePionnen++;
 							break;
@@ -74,7 +72,6 @@ public class masterMind {
 //			 wanneer gewonnen wanneer verloren bepalen
 			if (zwartePionnen == pogingen.length) {
 
-				gewonnen = true;
 
 				System.out.println();
 				System.out.println("Je hebt gewonnen!");
@@ -85,7 +82,6 @@ public class masterMind {
 
 			if (beurt == 10) {
 
-				verloren = true;
 
 				System.out.println();
 				System.out.println("Je hebt verloren!");
@@ -93,7 +89,7 @@ public class masterMind {
 
 				for (int i = 0; i < 4; i++) {
 
-					System.out.println(secretcode[i]);
+					System.out.println(geheimeCodes[i]);
 
 				}
 			}
