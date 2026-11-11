@@ -11,7 +11,7 @@ public class masterMind {
 		String codeMaker = "CodeMaker";
 		String codeKraker = "CodeKraker";
 
-		int beurt = 1;
+		
 		int zwartePionnen = 0;
 		int wittePionnen = 0;
 
@@ -31,7 +31,8 @@ public class masterMind {
 
 		//beurt
 
-		for (beurt = 1; beurt <= 10; beurt++) {
+		for (int beurt = 1; beurt <= 10; beurt++) {
+			boolean[] gebruikt = new boolean[geheimeCodes.length];
 			String[] pogingen = new String[geheimeCodes.length];
 
 			System.out.println();
@@ -53,6 +54,7 @@ public class masterMind {
 
 					message = "Zwart";
 					zwartePionnen++;
+					gebruikt[i] = true;
 
 				}
 				// vergelijken secretcode
@@ -61,6 +63,7 @@ public class masterMind {
 						if (pogingen[i].equals(geheimeCodes[j])) {
 							message = "Wit";
 							wittePionnen++;
+							gebruikt[j] = true;
 							break;
 						}
 					}
