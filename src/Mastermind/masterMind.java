@@ -20,7 +20,7 @@ public class masterMind {
 		String[] kleuren = { "Rood", "Blauw", "Geel", "Paars", "Oranje", "Groen" };
 
 		// Geheime code
-		String[] geheimeCodes = { kleuren[1], kleuren[0], kleuren[3], kleuren[5] };
+		String[] geheimeCodes = randomCode.genereerCode(kleuren, 4);
 
 		System.out.println("MasterMind");
 
