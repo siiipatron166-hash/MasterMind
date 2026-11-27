@@ -7,14 +7,14 @@ public class masterMind {
 	public static void main(String[] args) {
 
 		Scanner sc = new Scanner(System.in);
+		KleurKeuze kleurControle = new KleurKeuze();
+		KleurKeuze randomCode = new KleurKeuze();
 
 		String codeMaker = "CodeMaker";
 		String codeKraker = "CodeKraker";
 
-		
 		int zwartePionnen = 0;
 		int wittePionnen = 0;
-
 
 		// pins
 		String[] kleuren = { "Rood", "Blauw", "Geel", "Paars", "Oranje", "Groen" };
@@ -29,7 +29,7 @@ public class masterMind {
 
 		System.out.println("De geheime code bestaat uit" + geheimeCodes.length + " kleuren.");
 
-		//beurt
+		// beurt
 
 		for (int beurt = 1; beurt <= 10; beurt++) {
 			boolean[] gebruikt = new boolean[geheimeCodes.length];
@@ -43,9 +43,28 @@ public class masterMind {
 			wittePionnen = 0;
 
 			for (int poging = 0; poging < pogingen.length; poging++) {
-				System.out.println("Rij " + beurt + "vakje" + (poging + 1));
-				pogingen[poging] = sc.next();
 
+				boolean geldigeKleur = false;
+				//! is not
+				while (!geldigeKleur) {
+
+					System.out.println("Rij " + beurt + " vakje " + (poging + 1));
+
+					String invoer = sc.next();
+
+					try {
+
+						pogingen[poging] = kleurControle.controleerKleur(invoer);
+
+						geldigeKleur = true;
+
+					} catch (IllegalArgumentException e) {
+
+						System.out.println(e.getMessage());
+						System.out.println("Probeer opnieuw!");
+
+					}
+				}
 			}
 
 			for (int i = 0; i < pogingen.length; i++) {
@@ -75,7 +94,6 @@ public class masterMind {
 //			 wanneer gewonnen wanneer verloren bepalen
 			if (zwartePionnen == pogingen.length) {
 
-
 				System.out.println();
 				System.out.println("Je hebt gewonnen!");
 				System.out.println("Aantal pogingen: " + beurt);
@@ -84,7 +102,6 @@ public class masterMind {
 			}
 
 			if (beurt == 10) {
-
 
 				System.out.println();
 				System.out.println("Je hebt verloren!");
