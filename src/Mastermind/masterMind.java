@@ -1,5 +1,6 @@
 package Mastermind;
 
+import java.util.NoSuchElementException;
 import java.util.Scanner;
 
 public class masterMind {
@@ -7,7 +8,6 @@ public class masterMind {
 	public static void main(String[] args) {
 
 		Scanner sc = new Scanner(System.in);
-		KleurKeuze kleurControle = new KleurKeuze();
 		KleurKeuze randomCode = new KleurKeuze();
 
 		String codeMaker = "CodeMaker";
@@ -16,18 +16,13 @@ public class masterMind {
 		int zwartePionnen = 0;
 		int wittePionnen = 0;
 
-		// pins
-		String[] kleuren = { "Rood", "Blauw", "Geel", "Paars", "Oranje", "Groen" };
 
 		// Geheime code
-		String[] geheimeCodes = randomCode.genereerCode(kleuren, 4);
+		String[] geheimeCodes = randomCode.genereerCode(4);
+		
+		randomCode.beginScherm(geheimeCodes.length);
+		
 
-		System.out.println("MasterMind");
-
-		System.out.println("CodeMaker: " + codeMaker);
-		System.out.println("CodeKraker: " + codeKraker);
-
-		System.out.println("De geheime code bestaat uit" + geheimeCodes.length + " kleuren.");
 
 		// beurt
 
@@ -50,19 +45,26 @@ public class masterMind {
 
 					System.out.println("Rij " + beurt + " vakje " + (poging + 1));
 
-					String invoer = sc.next();
-
 					try {
 
-						pogingen[poging] = kleurControle.controleerKleur(invoer);
+					    String invoer = randomCode.leesInvoer(sc);
 
-						geldigeKleur = true;
+					    pogingen[poging] = randomCode.controleerKleur(invoer);
+
+					    geldigeKleur = true;
+
+					} catch (NoSuchElementException e) {
+
+					    System.out.println("Geen invoer meer beschikbaar.");
+					    System.out.println("Het spel wordt afgesloten.");
+
+					    sc.close();
+					    return;
 
 					} catch (IllegalArgumentException e) {
 
-						System.out.println(e.getMessage());
-						System.out.println("Probeer opnieuw!");
-
+					    System.out.println(e.getMessage());
+					    System.out.println("Probeer opnieuw!");
 					}
 				}
 			}
