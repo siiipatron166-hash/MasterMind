@@ -16,13 +16,10 @@ public class masterMind {
 		int zwartePionnen = 0;
 		int wittePionnen = 0;
 
-
 		// Geheime code
 		String[] geheimeCodes = randomCode.genereerCode(4);
-		
-		randomCode.beginScherm(geheimeCodes.length);
-		
 
+		randomCode.beginScherm(geheimeCodes.length);
 
 		// beurt
 
@@ -40,31 +37,31 @@ public class masterMind {
 			for (int poging = 0; poging < pogingen.length; poging++) {
 
 				boolean geldigeKleur = false;
-				//! is not
+				// ! is not
 				while (!geldigeKleur) {
 
 					System.out.println("Rij " + beurt + " vakje " + (poging + 1));
 
 					try {
 
-					    String invoer = randomCode.leesInvoer(sc);
+						String invoer = randomCode.leesInvoer(sc);
 
-					    pogingen[poging] = randomCode.controleerKleur(invoer);
+						pogingen[poging] = randomCode.controleerKleur(invoer);
 
-					    geldigeKleur = true;
+						geldigeKleur = true;
 
 					} catch (NoSuchElementException e) {
 
-					    System.out.println("Geen invoer meer beschikbaar.");
-					    System.out.println("Het spel wordt afgesloten.");
+						System.out.println("Geen invoer meer beschikbaar.");
+						System.out.println("Het spel wordt afgesloten.");
 
-					    sc.close();
-					    return;
+						sc.close();
+						return;
 
 					} catch (IllegalArgumentException e) {
 
-					    System.out.println(e.getMessage());
-					    System.out.println("Probeer opnieuw!");
+						System.out.println(e.getMessage());
+						System.out.println("Probeer opnieuw!");
 					}
 				}
 			}
@@ -101,18 +98,15 @@ public class masterMind {
 				System.out.println("Aantal pogingen: " + beurt);
 
 				break;
-			}
 
-			if (beurt == 10) {
+			} else if (beurt == 10) {
 
 				System.out.println();
 				System.out.println("Je hebt verloren!");
 				System.out.println("De geheime code was:");
 
-				for (int i = 0; i < 4; i++) {
-
+				for (int i = 0; i < geheimeCodes.length; i++) {
 					System.out.println(geheimeCodes[i]);
-
 				}
 			}
 		}
