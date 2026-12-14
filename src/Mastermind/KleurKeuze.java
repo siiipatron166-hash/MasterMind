@@ -74,6 +74,9 @@ public class KleurKeuze {
 	 * @throws NoSuchElementException Als er geen invoer meer beschikbaar is.
 	 */
 	public String leesInvoer(Scanner sc) {
+		if (sc == null) {
+	        throw new IllegalArgumentException("Scanner bestaat niet.");
+	    }
 		return sc.next();
 	}
 
